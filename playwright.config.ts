@@ -6,7 +6,8 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
-  retries: 0,
+  workers: 2,                      // public site rate-limits; keep traffic low
+  retries: 1,                      // one retry for "heavy load" responses from the site
   reporter: [['list'], ['html', { open: 'never' }]],
 
   use: {

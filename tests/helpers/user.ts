@@ -21,7 +21,14 @@ export async function login(page: Page, user: User): Promise<boolean> {
 
   const loggedIn = page.getByText(/Logged in as/i);
   const error = page.getByText('Your email or password is incorrect!');
-  await expect(loggedIn.or(error)).toBeVisible(); // wait for whichever appears first
+  const overloaded = page.getByRole('heading', { name: /under heavy load/i });
+
+  // Wait for whichever of the three outcomes appears first
+  await expect(loggedIn.or(error).or(overloaded)).toBeVisible({ timeout: 20_000 });
+
+  if (await overloaded.isVisible()) {
+    throw new Error('automationexercise.com is overloaded ("queue full"). Not a test bug: rerun later.');
+  }
   return loggedIn.isVisible();
 }
 
